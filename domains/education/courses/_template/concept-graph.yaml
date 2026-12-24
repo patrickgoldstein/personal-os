@@ -1,0 +1,22 @@
+# Concept Dependency Graph (DAG)
+# Conforms to node identifiers in schemas/concept-node.schema.json
+course_id: "{{COURSE_ID}}"
+version: "1.0.0"
+
+concepts:
+  - id: "{{COURSE_ID}}.foundation-concept"
+    title: "Foundation Concept"
+    module_id: "mod-01"
+    prerequisites: []
+    cross_course_links: []
+    source_refs:
+      - "module-mapping.md#mod-01"
+
+  - id: "{{COURSE_ID}}.dependent-concept"
+    title: "Dependent Concept"
+    module_id: "mod-01"
+    prerequisites:
+      - "{{COURSE_ID}}.foundation-concept"
+    cross_course_links: []
+    source_refs:
+      - "module-mapping.md#mod-01"

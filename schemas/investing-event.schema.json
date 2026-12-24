@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/investing-event.schema.json",
+  "title": "Investing Research Event (v1.0)",
+  "description": "Validated conversation-driven research update envelope for Personal OS Investing Workspace. Supports watchlist upserts, immutable research snapshots, decision journal entries, market regime updates, and research reports. Strictly excludes trade execution commands and sensitive account credentials.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "schema_version",
+    "source_timestamp",
+    "provenance",
+    "mutations"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "source_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "source_ref": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "mutations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument_upserts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["symbol"],
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[A-Z0-9][A-Z0-9.-]{0,19}$"
+              },
+              "name": {
+                "type": ["string", "null"],
+                "maxLength": 160
+              },
+              "asset_type": {
+                "type": ["string", "null"],
+                "enum": [
+                  "equity",
+                  "etf",
+                  "fixed_income_etf",
+                  "treasury",
+                  "gold",
+                  "crypto",
+                  null
+                ]
+              },
+              "universe_group": {
+                "type": ["string", "null"],
+                "enum": [
+                  "original_watchlist",
+                  "infrastructure",
+                  "latest_addition",
+                  "fixed_income",
+                  "custom",
+                  null
+                ]
+              },
+              "research_priority": {
+                "type": ["string", "null"],
+                "enum": ["high", "medium", "low", null]
+              },
+              "research_state": {
+                "type": ["string", "null"],
+                "enum": [
+                  "WATCH ONLY",
+                  "STABILIZING",
+                  "ENTRY BECOMING ATTRACTIVE",
+                  null
+                ]
+              },
+              "thesis": {
+                "type": ["string", "null"],
+                "maxLength": 20000
+              },
+              "entry_criteria": {
+                "type": ["string", "null"],
+                "maxLength": 10000
+              },
+              "invalidation_criteria": {
+                "type": ["string", "null"],
+                "maxLength": 10000
+              },
+              "risks": {
+                "type": ["string", "null"],
+                "maxLength": 10000
+              },
+              "asset_model_notes": {
+                "type": ["string", "null"],
+                "maxLength": 10000
+              },
+              "themes": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            }
+          }
+        },
+        "sector_snapshots": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 2,
+            "required": [
+              "sector_code",
+              "snapshot_date",
+              "source"
+            ],
+            "properties": {
+              "sector_code": {
+                "enum": [
+                  "XLK",
+                  "XLI",
+                  "XLF",
+                  "XLV",
+                  "XLE",
+                  "XLU",
+                  "XLB",
+                  "XLY",
+                  "XLP",
+                  "XLC",
+                  "XLRE"
+                ]
+              },
+              "snapshot_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "relative_strength_score": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 10
+              },
+              "trend_stage": {
+                "enum": [
+                  "leading",
+                  "improving",
+                  "weakening",
+                  "lagging",
+                  "neutral",
+                  null
+                ]
+              },
+              "valuation_note": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "flow_note": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 10000,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "confidence": {
+                "enum": [
+                  "verified",
+                  "estimated",
+                  "qualitative",
+                  "unverified"
+                ]
+              }
+            }
+          }
+        },
+        "theme_updates": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 2,
+            "required": [
+              "slug"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "hypothesis": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "key_drivers": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "bottlenecks": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "valuation_notes": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "risks": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "invalidation_criteria": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "next_review_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          }
+        },
+        "research_snapshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["symbol", "snapshot_date"],
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[A-Z0-9][A-Z0-9.-]{0,19}$"
+              },
+              "snapshot_date": {
+                "type": "string",
+                "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "methodology_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "valuation_score": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 10
+              },
+              "fundamentals_score": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 10
+              },
+              "technicals_score": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 10
+              },
+              "macro_sector_score": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "maximum": 10
+              },
+              "bond_metrics": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "properties": {
+                  "yield_pct": { "type": ["number", "null"] },
+                  "duration_years": { "type": ["number", "null"] },
+                  "convexity": { "type": ["number", "null"] },
+                  "real_yield_pct": { "type": ["number", "null"] },
+                  "credit_risk": { "type": ["string", "null"], "maxLength": 200 },
+                  "expense_ratio_pct": { "type": ["number", "null"] },
+                  "tax_notes": { "type": ["string", "null"], "maxLength": 500 },
+                  "maturity": { "type": ["string", "null"], "maxLength": 120 }
+                }
+              },
+              "component_inputs": {
+                "type": "object"
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["verified", "estimated", "qualitative", "unverified"]
+              },
+              "notes": {
+                "type": "string",
+                "maxLength": 20000
+              }
+            }
+          }
+        },
+        "decision_entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["decision_date", "decision_type", "title", "summary"],
+            "properties": {
+              "decision_date": {
+                "type": "string",
+                "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "decision_type": {
+                "type": "string",
+                "enum": [
+                  "no_action",
+                  "buy",
+                  "trim",
+                  "rebalance",
+                  "dca_adjustment",
+                  "watch_change",
+                  "thesis_update"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "evidence": {
+                "type": "object"
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "invalidation_criteria": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "follow_up_date": {
+                "type": ["string", "null"],
+                "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "instruments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["verified", "estimated", "qualitative", "unverified"]
+              },
+              "provenance": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "uncertainty_note": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "status": {
+                "type": "string",
+                "enum": ["active", "reviewed", "invalidated"]
+              }
+            }
+          }
+        },
+        "regime_snapshot": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["snapshot_date", "regime_score"],
+          "properties": {
+            "snapshot_date": {
+              "type": "string",
+              "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "regime_score": {
+              "type": "integer",
+              "minimum": -3,
+              "maximum": 3
+            },
+            "regime_label": {
+              "type": ["string", "null"],
+              "enum": [
+                "DEFENSIVE WATCH",
+                "ELEVATED RISK",
+                "CAUTION",
+                "NEUTRAL",
+                "STABILIZING",
+                "BULLISH RECOVERY",
+                "CONFIRMED UPTREND",
+                null
+              ]
+            },
+            "primary_trend": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "short_term_momentum": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "evidence": {
+              "type": "object"
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "confidence": {
+              "type": "string",
+              "enum": ["verified", "estimated", "qualitative", "unverified"]
+            }
+          }
+        },
+        "reports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["report_type", "title", "report_date"],
+            "properties": {
+              "report_type": {
+                "type": "string",
+                "enum": [
+                  "biweekly_opportunity",
+                  "quarterly_strategy",
+                  "company_analysis",
+                  "sector_rotation",
+                  "market_regime",
+                  "secular_theme",
+                  "fixed_income"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "report_date": {
+                "type": "string",
+                "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "summary": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "body_markdown": {
+                "type": "string",
+                "maxLength": 100000
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["verified", "estimated", "qualitative", "unverified"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

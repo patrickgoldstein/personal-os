@@ -1,0 +1,70 @@
+import { test, expect } from '@playwright/test';
+
+for (const theme of ['light', 'dark']) {
+  test(`universal search keyboard navigation and actions in ${theme} mode`, async ({ page }) => {
+    const suffix = theme === 'light' ? 'L' : 'D';
+    const course = await (await page.request.post('/api/courses', { data: { name: `Zebracross ${suffix} Course` } })).json();
+    const house = await page.request.post('/api/admin', { data: { kind: 'House', title: `Zebracross ${suffix} House`, parent: null, fields: { Address: 'Synthetic address' } } });
+    expect(house.ok()).toBeTruthy();
+    await page.addInitScript((value) => localStorage.setItem('personal-os:theme', value), theme);
+    await page.goto('/');
+    await page.keyboard.press('Control+k');
+    const palette = page.getByRole('dialog', { name: 'Global search' });
+    await expect(palette).toBeVisible();
+    const input = palette.getByRole('searchbox');
+    await input.fill(`Zebracross ${suffix}`);
+    await expect(palette.getByText('Courses', { exact: true })).toBeVisible();
+    await expect(palette.getByText('Life Admin', { exact: true })).toBeVisible();
+    const options = palette.getByRole('option');
+    await expect(options.first()).toContainText('Course');
+    await page.keyboard.press('ArrowDown');
+    await expect(options.nth(1)).toContainText('House');
+    await page.keyboard.press('Enter');
+    await expect(palette).toHaveCount(0);
+    await expect(page.getByText(`Zebracross ${suffix} House`).first()).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await palette.getByRole('searchbox').fill('Quick Capture Spark');
+    await palette.getByRole('option', { name: /Quick Capture Spark/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Capture Spark or Quote' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Control+k');
+    await palette.getByRole('searchbox').fill('Toggle Dark / Light Mode');
+    await palette.getByRole('option', { name: /Toggle Dark/ }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme === 'light' ? 'dark' : 'light');
+    await page.keyboard.press('Control+k');
+    await palette.getByRole('searchbox').fill('Start Weekly Review');
+    await palette.getByRole('option', { name: /Start Weekly Review/ }).click();
+    await expect(page.getByRole('heading', { name: 'Weekly Review', exact: true })).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await palette.getByRole('searchbox').fill('Encrypted Backup');
+    await palette.getByRole('option', { name: /Encrypted Backup/ }).click();
+    const backup = page.getByRole('dialog', { name: 'Full-OS Backup & Restore' });
+    await expect(backup).toBeVisible();
+    await backup.getByRole('button', { name: 'Close backup' }).click();
+    await page.keyboard.press('Control+k');
+    await palette.getByRole('searchbox').fill('Add Life Admin Task');
+    await palette.getByRole('option', { name: /Add Life Admin Task/ }).click();
+    await expect(page.getByRole('dialog').getByRole('heading', { name: /New task/i })).toBeVisible();
+    await page.request.delete(`/api/courses/${course.id}`);
+  });
+}
+
+test('book-linked Spark opens its exact PDF page', async ({ page, context }) => {
+  const generator = await context.newPage();
+  await generator.setContent('<p>Synthetic first page</p><p style="break-before:page">Synthetic second page</p>');
+  const pdf = await generator.pdf();
+  await generator.close();
+  const imported = await page.request.post('/api/books/import-file', { multipart: { title: 'Synthetic Search Book', file: { name: 'synthetic.pdf', mimeType: 'application/pdf', buffer: pdf } } });
+  expect(imported.ok()).toBeTruthy();
+  const book = await imported.json();
+  const highlight = await page.request.post('/api/studio/highlights', { data: { bookId: book.id, quote: 'Unique synthetic passage', locatorType: 'pdf_page', locatorValue: JSON.stringify({ page: 2 }), locatorLabel: 'Page 2' } });
+  expect(highlight.ok()).toBeTruthy();
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  const palette = page.getByRole('dialog', { name: 'Global search' });
+  await palette.getByRole('searchbox').fill('Unique synthetic passage');
+  await palette.getByRole('option', { name: /Unique synthetic passage/ }).click();
+  const reader = page.getByTestId('book-reader-shell');
+  await expect(reader.getByTestId('book-reader-progress')).toContainText('Page 2 of 2');
+  await page.request.delete(`/api/studio/books/${book.id}`);
+});

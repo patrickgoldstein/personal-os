@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/course-module.schema.json",
+  "title": "CourseModule",
+  "description": "Completion contract binding a course module to both generated study artifacts and Dojo mastery gates.",
+  "type": "object",
+  "required": [
+    "module_id",
+    "course_id",
+    "title",
+    "concept_ids",
+    "required_artifacts",
+    "dojo_gate",
+    "status"
+  ],
+  "properties": {
+    "module_id": {
+      "type": "string"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "week_range": {
+      "type": "string"
+    },
+    "concept_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "required_artifacts": {
+      "type": "object",
+      "properties": {
+        "module_review": {
+          "type": "boolean",
+          "default": false
+        },
+        "worked_problems": {
+          "type": "boolean",
+          "default": false
+        },
+        "formula_reference": {
+          "type": "boolean",
+          "default": false
+        },
+        "dojo_seed_generated": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "dojo_gate": {
+      "type": "object",
+      "required": [
+        "min_drills_completed",
+        "min_average_score",
+        "require_cold_start_pass",
+        "max_open_high_confidence_misses"
+      ],
+      "properties": {
+        "min_drills_completed": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 5
+        },
+        "min_average_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 85
+        },
+        "require_cold_start_pass": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_open_high_confidence_misses": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "artifacts_ready",
+        "dojo_verified",
+        "needs_review"
+      ]
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

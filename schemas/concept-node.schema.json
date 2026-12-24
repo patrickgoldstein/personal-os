@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/concept-node.schema.json",
+  "title": "ConceptNode",
+  "description": "Atomic knowledge unit in a course prerequisite DAG, tracked via FSRS and calibration telemetry.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "course_id",
+    "module_id",
+    "prerequisites",
+    "mastery_score",
+    "status",
+    "fsrs_state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$",
+      "description": "Namespaced concept identifier (e.g., 'applied-math.eigenvalues')."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2
+    },
+    "course_id": {
+      "type": "string",
+      "description": "Matches folder name under domains/education/courses/."
+    },
+    "module_id": {
+      "type": "string",
+      "description": "Module identifier from module-mapping.md."
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+      },
+      "uniqueItems": true,
+      "description": "Directed edges from prerequisite concept IDs to this node."
+    },
+    "cross_course_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Related concept IDs in other courses to enable compounding knowledge."
+    },
+    "mastery_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "0=Unseen, 1=Exposed, 2=Guided Recall, 3=Cold Apply, 4=Derive/Transfer, 5=Exam/Teach Ready."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "locked",
+        "active",
+        "mastered",
+        "decayed",
+        "remediation"
+      ]
+    },
+    "decay_flag": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set true automatically when a concept fails 2+ Dojo drills or triggers a high-confidence miss."
+    },
+    "fsrs_state": {
+      "type": "object",
+      "required": [
+        "stability_days",
+        "difficulty",
+        "reps",
+        "lapses",
+        "last_reviewed",
+        "next_review"
+      ],
+      "properties": {
+        "stability_days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "difficulty": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lapses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_reviewed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "next_review": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "calibration_bias": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": 4,
+      "default": 0,
+      "description": "Rolling average of (confidence_pre - accuracy_scaled_1_to_5). Positive = overconfident."
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Relative paths to module-review, formula-reference, or textbook sections."
+    }
+  },
+  "additionalProperties": false
+}

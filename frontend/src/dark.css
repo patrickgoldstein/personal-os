@@ -1,0 +1,231 @@
+/* The reader has its own paper/sepia/night preference and remains independent. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --studio-canvas: #101824;
+  --studio-paper: #192535;
+  --studio-cream: #202e40;
+  --studio-example-bg: #202c3b;
+  --studio-line: #3b4d63;
+  --studio-line-strong: #5b6c80;
+  --studio-shadow: 0 2px 14px rgba(0, 0, 0, .24);
+  --studio-shadow-elevated: 0 10px 30px rgba(0, 0, 0, .38);
+  --studio-ink: #f1f4f8;
+  --studio-ink-secondary: #c1cedd;
+  --studio-ink-muted: #a9b8ca;
+  --studio-indigo: #b8c0ff;
+  --studio-indigo-hover: #d0d5ff;
+  --studio-indigo-tint: #2d3558;
+  --studio-indigo-border: #596693;
+  --studio-sage: #8bd5c0;
+  --studio-sage-tint: #203d3d;
+  --studio-sage-border: #47776e;
+  --studio-amber: #f0c184;
+  --studio-amber-tint: #493a2b;
+  --studio-amber-border: #8b6c4c;
+  --studio-coral: #f0a79a;
+  --studio-coral-tint: #4a3033;
+  --studio-coral-border: #8b5e61;
+  --studio-forest: #a7d9c8;
+  --studio-forest-hover: #c4ebde;
+  --studio-forest-soft: #b5ddd0;
+  --studio-paper-warm: #1c293a;
+  --studio-paper-soft: #202e40;
+  --studio-divider: #3b4d63;
+  --direction-surface: var(--studio-paper);
+  --direction-ink: var(--studio-ink);
+  --direction-border: var(--studio-line);
+  --direction-divider: var(--studio-divider);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 9px;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+  font-size: 13px;
+}
+.theme-toggle span:first-child { font-size: 19px; line-height: 1; }
+.theme-toggle:focus-visible { outline: 3px solid #7c87e8; outline-offset: 2px; }
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .theme-toggle:not(:disabled):hover {
+  background: #26364a;
+  color: #f5e7bb;
+  border-color: #61728b;
+}
+:root[data-theme="dark"] .global-header {
+  background: #152131;
+  border-color: #3b4d63;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, .2);
+}
+:root[data-theme="dark"] .global-nav button { color: #d0dbe8; }
+:root[data-theme="dark"] .global-nav button.global-active,
+:root[data-theme="dark"] .global-nav button:hover { color: #f1f2ff; background: #354568; }
+:root[data-theme="dark"] .global-search-trigger { background: #243449; color: #eef3fa; border-color: #52657c; }
+:root[data-theme="dark"] .global-search-trigger kbd { background: #152131; color: #d5deeb; border-color: #52657c; }
+@media (max-width: 600px) { .theme-toggle-label { display: none; } }
+/* Keep the reader's own appearance selection, including native form controls. */
+:root[data-theme="dark"] .br-shell {
+  color-scheme: light;
+  --studio-forest: #234b40;
+  --studio-forest-hover: #1c3d34;
+  --studio-sage-tint: #eaf5f1;
+}
+:root[data-theme="dark"] .br-shell.is-theme-night { color-scheme: dark; }
+
+/* Continuous Learning Map: mobile legend docking & dark mode polish (P1-3) */
+@media (max-width: 640px) {
+  .learning-map-floating-bar {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .learning-map-status-strip {
+    border-radius: 12px;
+    max-width: 100%;
+  }
+}
+
+:root[data-theme="dark"] .learning-map-status-strip,
+:root[data-theme="dark"] .learning-map-view-controls {
+  background: rgba(20, 31, 45, 0.92);
+  border-color: var(--studio-line);
+  color: var(--studio-ink);
+}
+
+:root[data-theme="dark"] .learning-map-svg .concept-map-node-title {
+  fill: #f1f4f8;
+}
+
+/* Meditation Dark Mode contrast & 28-day Consistency heatmap (P1-8) */
+:root[data-theme="dark"] .meditation-page {
+  --med-forest: #dfece5;
+  --med-sage: #5ca98c;
+  --med-mist: #1f2e3e;
+  --med-sand: #172332;
+  color: #e4efe9;
+}
+
+:root[data-theme="dark"] .meditation-page h1,
+:root[data-theme="dark"] .meditation-page h2,
+:root[data-theme="dark"] .meditation-page h3 {
+  color: #f0f6f2;
+}
+
+:root[data-theme="dark"] .meditation-page .muted,
+:root[data-theme="dark"] .meditation-hero p,
+:root[data-theme="dark"] .meditation-bell-header,
+:root[data-theme="dark"] .meditation-bell-desc,
+:root[data-theme="dark"] .meditation-heatmap-legend {
+  color: #b7c8bf;
+}
+
+:root[data-theme="dark"] .meditation-bell-label {
+  color: #d9ece2;
+}
+
+:root[data-theme="dark"] .meditation-page button:not(.secondary):not(.reader-quiet):not(.danger) {
+  background: #77c7ab;
+  border-color: #77c7ab;
+  color: #0d201a;
+}
+
+:root[data-theme="dark"] .meditation-page button:not(.secondary):not(.reader-quiet):not(.danger):hover {
+  background: #95d8c0;
+  border-color: #95d8c0;
+  color: #0d201a;
+}
+
+:root[data-theme="dark"] .meditation-page button.secondary {
+  background: #1f2e3f;
+  color: #e2eee7;
+  border: 1px solid #485e75;
+}
+
+:root[data-theme="dark"] .meditation-page button.secondary:not(:disabled):hover {
+  background: #2b3f54;
+  color: #f3f8f5;
+  border-color: #627c96;
+}
+
+:root[data-theme="dark"] .meditation-page button.reader-quiet,
+:root[data-theme="dark"] .meditation-page a {
+  color: #9ad8c0;
+}
+
+:root[data-theme="dark"] .meditation-bell-preview {
+  background: #223346 !important;
+  color: #e2eee7 !important;
+  border: 1px solid #4d647c !important;
+}
+
+:root[data-theme="dark"] .meditation-bell-preview:hover:not(:disabled) {
+  background: #2c4158 !important;
+  color: #f3f8f5 !important;
+}
+
+:root[data-theme="dark"] .meditation-stats strong {
+  color: #f2f7f4;
+}
+
+:root[data-theme="dark"] .meditation-tile {
+  background: #182332;
+  border: 1px solid #35475c;
+}
+
+:root[data-theme="dark"] .meditation-tile.level-1 {
+  background: #265c49;
+  border-color: #3d846b;
+}
+
+:root[data-theme="dark"] .meditation-tile.level-2 {
+  background: #368267;
+  border-color: #50a486;
+}
+
+:root[data-theme="dark"] .meditation-tile.level-3 {
+  background: #51ab89;
+  border-color: #70c7a6;
+}
+
+:root[data-theme="dark"] .meditation-tile.level-4 {
+  background: #7cd6b4;
+  border-color: #a3ebd0;
+}
+
+:root[data-theme="dark"] .meditation-week > div {
+  background: #223042;
+}
+
+:root[data-theme="dark"] .meditation-week span {
+  background: #60be9b;
+}
+
+:root[data-theme="dark"] .meditation-week small,
+:root[data-theme="dark"] .meditation-week strong {
+  color: #dce9e2;
+}
+
+:root[data-theme="dark"] .meditation-orb {
+  background: #213d37;
+  border-color: #588f7d;
+  color: #eff7f3;
+  box-shadow: 0 0 0 14px rgba(72, 130, 110, 0.2), 0 0 0 28px rgba(72, 130, 110, 0.1);
+}
+
+:root[data-theme="dark"] .meditation-lotus circle:nth-of-type(1) { fill: #203437; }
+:root[data-theme="dark"] .meditation-lotus circle:nth-of-type(2) { fill: #284245; }
+:root[data-theme="dark"] .meditation-lotus circle:nth-of-type(3) { fill: #315354; }
+:root[data-theme="dark"] .meditation-lotus g { stroke: #8cc9b3; }
+:root[data-theme="dark"] .meditation-lotus > path { stroke: #4b6c67; }

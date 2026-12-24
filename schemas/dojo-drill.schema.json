@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/dojo-drill.schema.json",
+  "title": "DojoDrill",
+  "description": "Reusable active-practice problem item supporting escalating difficulty tiers and stripped-scaffold variants.",
+  "type": "object",
+  "required": [
+    "drill_id",
+    "course_id",
+    "concept_ids",
+    "tier",
+    "sparring_mode",
+    "prompt",
+    "rubric_checkpoints",
+    "time_box_sec"
+  ],
+  "properties": {
+    "drill_id": {
+      "type": "string",
+      "pattern": "^drill-[a-z0-9-]+-[0-9]{3,}$"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "concept_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "recall",
+        "apply",
+        "derive",
+        "debug"
+      ],
+      "description": "recall=definition/intuition, apply=constrained problem, derive=first-principles proof/setup, debug=find/fix flawed reasoning."
+    },
+    "sparring_mode": {
+      "type": "string",
+      "enum": [
+        "socratic-interrogator",
+        "exam-grader",
+        "cold-start-derivation"
+      ]
+    },
+    "scaffold_level": {
+      "type": "string",
+      "enum": [
+        "guided",
+        "minimal",
+        "stripped"
+      ],
+      "default": "stripped"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 10
+    },
+    "stripped_variant_prompt": {
+      "type": "string",
+      "description": "Exam-realistic prompt with method hints and intermediate cues removed."
+    },
+    "rubric_checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "weight"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "common_traps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "time_box_sec": {
+      "type": "integer",
+      "minimum": 30
+    },
+    "source_template": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

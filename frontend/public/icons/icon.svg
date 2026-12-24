@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="studioIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5654BD" />
+      <stop offset="100%" stop-color="#3D3B94" />
+    </linearGradient>
+    <linearGradient id="studioSage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#348A76" />
+      <stop offset="100%" stop-color="#235E50" />
+    </linearGradient>
+  </defs>
+  <!-- Warm Paper full-bleed studio canvas -->
+  <rect width="512" height="512" fill="#F7F4EE" />
+  <!-- Framed Warm Ivory studio card (safe inside maskable & iOS squircle bounds) -->
+  <rect x="76" y="76" width="360" height="360" rx="84" fill="#FFFDF9" stroke="#D5CCB9" stroke-width="8" />
+  <!-- Inner Studio Indigo tile -->
+  <rect x="116" y="116" width="280" height="280" rx="62" fill="url(#studioIndigo)" />
+  <!-- Subtle Sage bookmark ribbon at top-right of inner tile -->
+  <path d="M320 116 H356 V186 L338 173 L320 186 Z" fill="url(#studioSage)" />
+  <!-- Crisp vector 'P' monogram in Warm Ivory -->
+  <path
+    fill="#FFFDF9"
+    fill-rule="evenodd"
+    d="M188 176 H262 C299 176 323 198 323 233 C323 268 299 290 262 290 H226 V340 H188 Z M226 208 V258 H259 C277 258 287 248 287 233 C287 218 277 208 259 208 Z"
+  />
+  <!-- Warm Sage accent dot -->
+  <circle cx="310" cy="326" r="14" fill="#7FD7C4" />
+</svg>

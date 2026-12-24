@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/dojo-session.schema.json",
+  "title": "DojoSession",
+  "description": "Telemetry record for a completed Dojo sparring session, used to update FSRS, mastery scores, and error banks.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "timestamp",
+    "course_id",
+    "sparring_mode",
+    "attempts",
+    "summary"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "sparring_mode": {
+      "type": "string",
+      "enum": [
+        "socratic-interrogator",
+        "exam-grader",
+        "cold-start-derivation"
+      ]
+    },
+    "attempts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "drill_id",
+          "concept_ids",
+          "tier",
+          "confidence_pre",
+          "score",
+          "time_sec",
+          "hints_used",
+          "calibration_verdict",
+          "error_tags"
+        ],
+        "properties": {
+          "drill_id": {
+            "type": "string"
+          },
+          "concept_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "recall",
+              "apply",
+              "derive",
+              "debug"
+            ]
+          },
+          "confidence_pre": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Recorded BEFORE attempting or seeing feedback."
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "time_sec": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hints_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "calibration_verdict": {
+            "type": "string",
+            "enum": [
+              "calibrated_mastery",
+              "calibrated_gap",
+              "high_confidence_miss",
+              "underconfident_pass"
+            ]
+          },
+          "error_tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "setup_blindness",
+                "algebraic_slip",
+                "theorem_condition_missed",
+                "boundary_or_edge_case",
+                "notation_confusion",
+                "conceptual_inversion",
+                "time_pressure_stall"
+              ]
+            }
+          },
+          "error_bank_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "avg_score",
+        "high_confidence_misses",
+        "concepts_flagged_decayed",
+        "next_focus_concepts"
+      ],
+      "properties": {
+        "avg_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "high_confidence_misses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "concepts_flagged_decayed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_focus_concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

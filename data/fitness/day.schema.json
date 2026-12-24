@@ -1,0 +1,523 @@
+{
+  "$defs": {
+    "Exercise": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sets": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sets"
+        },
+        "reps": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reps"
+        },
+        "weight_lb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Lb"
+        },
+        "muscle_groups": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Muscle Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Exercise",
+      "type": "object"
+    },
+    "Workout": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "chat",
+                "workbook",
+                "manual",
+                "garmin"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Ref"
+        },
+        "garmin_activity_id": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Garmin Activity Id"
+        },
+        "sport": {
+          "enum": [
+            "run",
+            "bike",
+            "walk",
+            "strength",
+            "other"
+          ],
+          "title": "Sport",
+          "type": "string"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "cardio",
+                "strength",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "strength_focus": {
+          "anyOf": [
+            {
+              "enum": [
+                "upper",
+                "lower",
+                "both"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strength Focus"
+        },
+        "title": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkoutNotes"
+            },
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "intensity": {
+          "default": "unknown",
+          "enum": [
+            "z1-2",
+            "z3-5",
+            "mixed",
+            "unknown",
+            "strength"
+          ],
+          "title": "Intensity",
+          "type": "string"
+        },
+        "intensity_basis": {
+          "default": "unknown",
+          "enum": [
+            "reported",
+            "described",
+            "unknown",
+            "not_applicable"
+          ],
+          "title": "Intensity Basis",
+          "type": "string"
+        },
+        "duration_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Min"
+        },
+        "distance_mi": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance Mi"
+        },
+        "pace": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pace"
+        },
+        "avg_hr": {
+          "anyOf": [
+            {
+              "maximum": 250,
+              "minimum": 25,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Hr"
+        },
+        "max_hr": {
+          "anyOf": [
+            {
+              "maximum": 250,
+              "minimum": 25,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Hr"
+        },
+        "avg_watts": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Watts"
+        },
+        "elevation_ft": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation Ft"
+        },
+        "incline_percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incline Percent"
+        },
+        "zone_1_2_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone 1 2 Min"
+        },
+        "zone_3_5_min": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone 3 5 Min"
+        },
+        "zone_seconds": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 5,
+              "minItems": 5,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone Seconds"
+        },
+        "exercises": {
+          "items": {
+            "$ref": "#/$defs/Exercise"
+          },
+          "maxItems": 100,
+          "title": "Exercises",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sport",
+        "title"
+      ],
+      "title": "Workout",
+      "type": "object"
+    },
+    "WorkoutNotes": {
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goal"
+        },
+        "rpe": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rpe"
+        },
+        "readiness": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Readiness"
+        },
+        "session_feedback": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Feedback"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context"
+        }
+      },
+      "title": "WorkoutNotes",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "workouts",
+        "rest"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "chat",
+        "workbook",
+        "manual",
+        "garmin"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "confidence": {
+      "default": "confirmed",
+      "enum": [
+        "confirmed",
+        "reconstructed"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "source_ref": {
+      "maxLength": 150,
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "workouts": {
+      "items": {
+        "$ref": "#/$defs/Workout"
+      },
+      "maxItems": 30,
+      "title": "Workouts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "date",
+    "status",
+    "source",
+    "source_ref"
+  ],
+  "title": "DayRecord",
+  "type": "object"
+}

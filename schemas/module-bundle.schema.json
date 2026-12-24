@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-os.local/schemas/module-bundle.schema.json",
+  "title": "ModuleBundleV2",
+  "description": "Canonical schema_version 2 contract for importing a structured academic module bundle (manifest.json + assets/*) into Personal OS.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "module"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [2]
+    },
+    "course": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overview_markdown": {
+          "type": "string"
+        },
+        "learning_objectives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "filename",
+              "title",
+              "source_type"
+            ],
+            "properties": {
+              "filename": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "filename",
+          "role"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!.*\\.\\.)(?:assets/)?[^/\\\\:*?\"<>|\\r\\n]+$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "chapter_pdf",
+              "hw_screenshot",
+              "quiz_screenshot",
+              "diagram",
+              "solution_key",
+              "other"
+            ]
+          },
+          "caption": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "guide_markdown"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assigned_problems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "guide_markdown": {
+            "type": "string"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "statement"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor": {
+                  "type": "string"
+                },
+                "source_file": {
+                  "type": "string"
+                },
+                "hint": {
+                  "type": "string"
+                },
+                "answer_type": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "Exact",
+                    "Numeric",
+                    "Complex",
+                    "Expression",
+                    "Vector",
+                    "Matrix"
+                  ]
+                },
+                "expected_answer": {
+                  "type": "string"
+                },
+                "tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "solution": {
+                  "type": "string"
+                },
+                "solution_steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "math",
+                      "why"
+                    ],
+                    "properties": {
+                      "math": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "why": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "answer_summary": {
+                  "type": "string"
+                },
+                "common_trap": {
+                  "type": "string"
+                },
+                "uncertainties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "guide_section": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "original_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "statement"
+        ],
+        "properties": {
+          "stable_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Homework",
+              "Quiz"
+            ]
+          },
+          "group_name": {
+            "type": "string"
+          },
+          "concept": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "source_file": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "solution": {
+            "type": "string"
+          },
+          "solution_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "math",
+                "why"
+              ],
+              "properties": {
+                "math": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "answer_summary": {
+            "type": "string"
+          },
+          "common_trap": {
+            "type": "string"
+          },
+          "answer_provenance": {
+            "type": "string",
+            "enum": [
+              "student_selected",
+              "instructor_marked",
+              "official_key",
+              "independently_verified",
+              "unverified",
+              "disputed"
+            ]
+          },
+          "answer_type": {
+            "type": "string",
+            "enum": [
+              "",
+              "Exact",
+              "Numeric",
+              "Complex",
+              "Expression",
+              "Vector",
+              "Matrix"
+            ]
+          },
+          "expected_answer": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sparring_drills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "drill_tier",
+          "scaffolding",
+          "statement"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "concept": {
+            "type": "string"
+          },
+          "group_name": {
+            "type": "string"
+          },
+          "drill_tier": {
+            "type": "string",
+            "enum": [
+              "recall",
+              "apply",
+              "derive",
+              "debug"
+            ]
+          },
+          "scaffolding": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "stripped"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "solution": {
+            "type": "string"
+          },
+          "solution_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "math",
+                "why"
+              ],
+              "properties": {
+                "math": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "answer_summary": {
+            "type": "string"
+          },
+          "common_trap": {
+            "type": "string"
+          },
+          "rubric_checkpoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "answer_type": {
+            "type": "string",
+            "enum": [
+              "",
+              "Exact",
+              "Numeric",
+              "Complex",
+              "Expression",
+              "Vector",
+              "Matrix"
+            ]
+          },
+          "expected_answer": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "exam_reference": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "problem_type",
+          "key_formula",
+          "common_trap_check"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "annotated_steps"
+            ],
+            "properties": {
+              "annotated_steps": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "when_you_see_it",
+              "what_it_means",
+              "do_this_in_order",
+              "worked_example"
+            ],
+            "properties": {
+              "when_you_see_it": {
+                "minLength": 1
+              },
+              "what_it_means": {
+                "minLength": 1
+              },
+              "do_this_in_order": {
+                "minItems": 1
+              },
+              "worked_example": {
+                "minLength": 1
+              }
+            }
+          }
+        ],
+        "properties": {
+          "problem_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "concept": {
+            "type": "string"
+          },
+          "cue": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "annotated_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "math",
+                "why"
+              ],
+              "properties": {
+                "math": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "when_you_see_it": {
+            "type": "string"
+          },
+          "what_it_means": {
+            "type": "string"
+          },
+          "key_formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "do_this_in_order": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "worked_example": {
+            "type": "string"
+          },
+          "common_trap_check": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

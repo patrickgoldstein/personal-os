@@ -1,0 +1,47 @@
+import { expect, test } from '@playwright/test';
+
+test('course completion keeps history and clears Today until a course starts', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { id } = await (await request.post('/api/courses', { data: { name: 'Synthetic history' } })).json();
+  await request.post(`/api/courses/${id}/modules`, { data: { name: 'Historical module' } });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Application navigation' });
+  await nav.getByRole('button', { name: 'Learn', exact: true }).click();
+  await page.getByRole('tab', { name: 'Courses', exact: true }).click();
+  await page.getByRole('button', { name: 'Mark complete' }).press('Enter');
+  await expect(page.locator('.course-completed')).toBeVisible();
+  await nav.getByRole('button', { name: 'Today' }).click();
+  await expect(page.locator('[data-domain="coursework"]')).toContainText('No active course');
+  const dojo = page.locator('.today-item[data-domain="dojo"]');
+  await expect(dojo).toContainText('No active Dojo queue');
+  await dojo.getByText('Open Courses', { exact: false }).click();
+  await expect(page.getByText(/No current courses/)).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Completed', exact: true }).click();
+  await expect(page.getByLabel('Select course')).toHaveValue(String(id));
+  await expect(page.getByRole('button', { name: /Historical module/ }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Reopen', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Mark complete' })).toBeVisible();
+  await page.getByRole('button', { name: 'Mark complete' }).click();
+  await expect(page.locator('.course-completed')).toBeVisible();
+  await page.locator('summary').filter({ hasText: 'New course' }).click();
+  await page.getByPlaceholder('New course').fill('New synthetic course');
+  await page.getByRole('button', { name: 'Add course' }).click();
+  await expect(page.getByLabel('Select course').locator('option:checked')).toHaveText('New synthetic course');
+  const newId = await page.getByLabel('Select course').inputValue();
+  await nav.getByRole('button', { name: 'Today' }).click();
+  await expect(page.locator('.today-item[data-domain="coursework"]')).toContainText('New synthetic course');
+  // Direct historical navigation does not change eligibility for the global Dojo shortcut.
+  const search = page.getByRole('button', { name: 'Search (⌘K)' });
+  await search.click();
+  const dialog = page.getByRole('dialog', { name: 'Global search' });
+  await dialog.getByRole('searchbox').fill('Historical module');
+  await dialog.locator('[data-result-kind="module"]').first().click();
+  await expect(page.locator('.course-completed')).toBeVisible();
+  await search.click();
+  await dialog.getByRole('option', { name: /Practice Dojo/ }).click();
+  await expect(page.getByLabel('Select course')).toHaveValue(newId);
+  await expect(page.locator('.dojo-pane')).toBeVisible();
+  await request.delete(`/api/courses/${id}`);
+  await request.delete(`/api/courses/${newId}`);
+});

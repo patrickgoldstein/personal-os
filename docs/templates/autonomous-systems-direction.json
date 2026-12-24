@@ -1,0 +1,297 @@
+{
+  "exportSchema": "personal-os.living-direction.v1",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-23T19:34:59.011238+00:00",
+  "directionUid": "autonomous-systems-2027-2032",
+  "direction": {
+    "directionUid": "autonomous-systems-2027-2032",
+    "schemaVersion": 1,
+    "title": "Robotics and Embodied Systems Lead",
+    "summary": "",
+    "domain": "Career / Engineering",
+    "horizon": "2027\u20132032",
+    "status": "active",
+    "vision": "Build dependable fictional robots through careful experiments.",
+    "strategicThesis": "",
+    "primaryCapabilities": [
+      "Estimation",
+      "Controls",
+      "Motion planning",
+      "Perception",
+      "Testing",
+      "System design"
+    ],
+    "secondaryCapabilities": [
+      "Simulation",
+      "Mapping",
+      "Optimization",
+      "Dynamics",
+      "Software",
+      "Hardware",
+      "Communication",
+      "Safety"
+    ],
+    "supportingCapabilities": [
+      "Writing",
+      "Review",
+      "Research",
+      "Teaching",
+      "Planning",
+      "Prototyping",
+      "Analysis",
+      "Collaboration"
+    ],
+    "principles": [
+      {
+        "id": "prin-f8c271dc",
+        "title": "Synthetic principle 1",
+        "detail": ""
+      },
+      {
+        "id": "prin-7ddcd54b",
+        "title": "Synthetic principle 2",
+        "detail": ""
+      },
+      {
+        "id": "prin-03a39e8c",
+        "title": "Synthetic principle 3",
+        "detail": ""
+      },
+      {
+        "id": "prin-379db25d",
+        "title": "Synthetic principle 4",
+        "detail": ""
+      },
+      {
+        "id": "prin-3428a809",
+        "title": "Synthetic principle 5",
+        "detail": ""
+      },
+      {
+        "id": "prin-1493efbe",
+        "title": "Synthetic principle 6",
+        "detail": ""
+      },
+      {
+        "id": "prin-6dd91190",
+        "title": "Synthetic principle 7",
+        "detail": ""
+      }
+    ],
+    "constraints": "",
+    "tradeoffs": "",
+    "changeTriggers": "",
+    "assumptions": [],
+    "milestones": [
+      {
+        "id": "ms-7ea312600e-0",
+        "title": "Prototype milestone 1",
+        "date": "",
+        "period": "",
+        "purpose": "",
+        "status": "planned",
+        "done": false
+      },
+      {
+        "id": "ms-4fca7d9cc4-1",
+        "title": "Prototype milestone 2",
+        "date": "",
+        "period": "",
+        "purpose": "",
+        "status": "planned",
+        "done": false
+      },
+      {
+        "id": "ms-4ca5b9803b-2",
+        "title": "Prototype milestone 3",
+        "date": "",
+        "period": "",
+        "purpose": "",
+        "status": "planned",
+        "done": false
+      },
+      {
+        "id": "ms-531ac13c35-3",
+        "title": "Prototype milestone 4",
+        "date": "",
+        "period": "",
+        "purpose": "",
+        "status": "planned",
+        "done": false
+      },
+      {
+        "id": "ms-0a80433308-4",
+        "title": "Prototype milestone 5",
+        "date": "",
+        "period": "",
+        "purpose": "",
+        "status": "planned",
+        "done": false
+      }
+    ],
+    "successIndicators": [
+      "Synthetic indicator 1",
+      "Synthetic indicator 2",
+      "Synthetic indicator 3",
+      "Synthetic indicator 4",
+      "Synthetic indicator 5",
+      "Synthetic indicator 6",
+      "Synthetic indicator 7",
+      "Synthetic indicator 8"
+    ],
+    "nextStep": "",
+    "notes": "",
+    "reviewCadenceMonths": 6,
+    "lastReviewedAt": "",
+    "nextReviewDate": "2027-06-01",
+    "currentVersion": 1
+  },
+  "links": [],
+  "reviews": [],
+  "revisions": [
+    {
+      "versionNumber": 1,
+      "summary": "Initial direction baseline",
+      "provenance": "initial",
+      "reviewUid": null,
+      "createdAt": "2026-12-23T19:34:59.004632+00:00",
+      "snapshot": {
+        "title": "Robotics and Embodied Systems Lead",
+        "summary": "",
+        "domain": "Career / Engineering",
+        "horizon": "2027\u20132032",
+        "status": "active",
+        "vision": "Build dependable fictional robots through careful experiments.",
+        "strategicThesis": "",
+        "primaryCapabilities": [
+          "Estimation",
+          "Controls",
+          "Motion planning",
+          "Perception",
+          "Testing",
+          "System design"
+        ],
+        "secondaryCapabilities": [
+          "Simulation",
+          "Mapping",
+          "Optimization",
+          "Dynamics",
+          "Software",
+          "Hardware",
+          "Communication",
+          "Safety"
+        ],
+        "supportingCapabilities": [
+          "Writing",
+          "Review",
+          "Research",
+          "Teaching",
+          "Planning",
+          "Prototyping",
+          "Analysis",
+          "Collaboration"
+        ],
+        "principles": [
+          {
+            "id": "prin-f8c271dc",
+            "title": "Synthetic principle 1",
+            "detail": ""
+          },
+          {
+            "id": "prin-7ddcd54b",
+            "title": "Synthetic principle 2",
+            "detail": ""
+          },
+          {
+            "id": "prin-03a39e8c",
+            "title": "Synthetic principle 3",
+            "detail": ""
+          },
+          {
+            "id": "prin-379db25d",
+            "title": "Synthetic principle 4",
+            "detail": ""
+          },
+          {
+            "id": "prin-3428a809",
+            "title": "Synthetic principle 5",
+            "detail": ""
+          },
+          {
+            "id": "prin-1493efbe",
+            "title": "Synthetic principle 6",
+            "detail": ""
+          },
+          {
+            "id": "prin-6dd91190",
+            "title": "Synthetic principle 7",
+            "detail": ""
+          }
+        ],
+        "constraints": "",
+        "tradeoffs": "",
+        "changeTriggers": "",
+        "assumptions": [],
+        "milestones": [
+          {
+            "id": "ms-7ea312600e-0",
+            "title": "Prototype milestone 1",
+            "date": "",
+            "period": "",
+            "purpose": "",
+            "status": "planned",
+            "done": false
+          },
+          {
+            "id": "ms-4fca7d9cc4-1",
+            "title": "Prototype milestone 2",
+            "date": "",
+            "period": "",
+            "purpose": "",
+            "status": "planned",
+            "done": false
+          },
+          {
+            "id": "ms-4ca5b9803b-2",
+            "title": "Prototype milestone 3",
+            "date": "",
+            "period": "",
+            "purpose": "",
+            "status": "planned",
+            "done": false
+          },
+          {
+            "id": "ms-531ac13c35-3",
+            "title": "Prototype milestone 4",
+            "date": "",
+            "period": "",
+            "purpose": "",
+            "status": "planned",
+            "done": false
+          },
+          {
+            "id": "ms-0a80433308-4",
+            "title": "Prototype milestone 5",
+            "date": "",
+            "period": "",
+            "purpose": "",
+            "status": "planned",
+            "done": false
+          }
+        ],
+        "successIndicators": [
+          "Synthetic indicator 1",
+          "Synthetic indicator 2",
+          "Synthetic indicator 3",
+          "Synthetic indicator 4",
+          "Synthetic indicator 5",
+          "Synthetic indicator 6",
+          "Synthetic indicator 7",
+          "Synthetic indicator 8"
+        ],
+        "nextStep": "",
+        "notes": ""
+      }
+    }
+  ]
+}

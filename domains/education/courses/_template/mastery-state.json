@@ -1,0 +1,80 @@
+{
+  "course_id": "{{COURSE_ID}}",
+  "schema_version": "1.0.0",
+  "updated_at": null,
+  "modules": [
+    {
+      "module_id": "mod-01",
+      "course_id": "{{COURSE_ID}}",
+      "title": "Module 1",
+      "concept_ids": [
+        "{{COURSE_ID}}.foundation-concept",
+        "{{COURSE_ID}}.dependent-concept"
+      ],
+      "required_artifacts": {
+        "module_review": false,
+        "worked_problems": false,
+        "formula_reference": false,
+        "dojo_seed_generated": false
+      },
+      "dojo_gate": {
+        "min_drills_completed": 5,
+        "min_average_score": 85,
+        "require_cold_start_pass": true,
+        "max_open_high_confidence_misses": 0
+      },
+      "status": "not_started",
+      "verified_at": null
+    }
+  ],
+  "concepts": {
+    "{{COURSE_ID}}.foundation-concept": {
+      "id": "{{COURSE_ID}}.foundation-concept",
+      "title": "Foundation Concept",
+      "course_id": "{{COURSE_ID}}",
+      "module_id": "mod-01",
+      "prerequisites": [],
+      "cross_course_links": [],
+      "mastery_score": 0,
+      "status": "active",
+      "decay_flag": false,
+      "fsrs_state": {
+        "stability_days": 0,
+        "difficulty": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_reviewed": null,
+        "next_review": null
+      },
+      "calibration_bias": 0.0,
+      "source_refs": [
+        "module-mapping.md#mod-01"
+      ]
+    },
+    "{{COURSE_ID}}.dependent-concept": {
+      "id": "{{COURSE_ID}}.dependent-concept",
+      "title": "Dependent Concept",
+      "course_id": "{{COURSE_ID}}",
+      "module_id": "mod-01",
+      "prerequisites": [
+        "{{COURSE_ID}}.foundation-concept"
+      ],
+      "cross_course_links": [],
+      "mastery_score": 0,
+      "status": "locked",
+      "decay_flag": false,
+      "fsrs_state": {
+        "stability_days": 0,
+        "difficulty": 5.0,
+        "reps": 0,
+        "lapses": 0,
+        "last_reviewed": null,
+        "next_review": null
+      },
+      "calibration_bias": 0.0,
+      "source_refs": [
+        "module-mapping.md#mod-01"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.weekly-review { max-width: 1000px; margin: 0 auto; padding: 1rem 0 4rem; }
+.weekly-review h1, .weekly-review h2, .weekly-review h3 { font-family: 'Newsreader Variable', Newsreader, Georgia, serif; }
+.weekly-review section { margin-top: 2rem; }
+.weekly-grid, .weekly-reflection-history { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.weekly-card, .weekly-reflection-history > div { border: 1px solid var(--studio-line); border-radius: 12px; padding: 1.2rem; background: var(--studio-paper); overflow-wrap: anywhere; }
+.weekly-card h3 { margin: 0 0 .6rem; }.weekly-card p { margin: .4rem 0; }.weekly-card button { margin: .4rem .4rem 0 0; }
+.weekly-fields { display: grid; gap: 1rem; }.weekly-fields label { display: grid; gap: .4rem; font-weight: 600; }.weekly-fields textarea { min-height: 110px; width: 100%; resize: vertical; }
+.weekly-history, .weekly-actions, .weekly-banner { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }.weekly-history label { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.weekly-inputs { display: grid; gap: .7rem; }.weekly-input { display: grid; grid-template-columns: minmax(0,1fr) minmax(100px,150px); gap: .75rem; }.weekly-input input { width: 100%; }.weekly-input label { min-width: 0; }.weekly-actions { margin-top: 1rem; }
+.weekly-today { display: grid; gap: .8rem; }.weekly-banner { border: 1px solid var(--studio-line); border-radius: 12px; padding: .8rem 1rem; }.weekly-banner span { flex: 1; min-width: 180px; }.weekly-priorities { padding: 1rem; }.weekly-priorities h2 { margin: 0 0 .5rem; }.weekly-priorities label { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; }.weekly-priorities small { margin-left: auto; }
+.weekly-review button, .weekly-today button, .today-view-switch button { transition: none; }
+@media (max-width: 640px) { .weekly-grid, .weekly-reflection-history { grid-template-columns: 1fr; }.weekly-input { grid-template-columns: minmax(0,1fr) 110px; }.weekly-review { padding-inline: .25rem; } }
+
+.weekly-history-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; }
+.weekly-history-layout .weekly-grid, .weekly-history-layout .weekly-reflection-history { grid-template-columns: 1fr; }
+@media (max-width: 720px) { .weekly-history-layout { grid-template-columns: 1fr; } }
